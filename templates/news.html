@@ -1,0 +1,47 @@
+{% extends '_Base.html' %}
+{% load static %}
+{% load templatetags %}
+
+{%block titel_tap%} 
+    Tin tức 
+{%endblock%}
+
+{% block main_content %}
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-dark bg-img p-5 mb-5">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-uppercase text-white">Tin tức</h1>
+                <a href="">Trang chủ</a>
+                <i class="far fa-square text-primary px-2"></i>
+                <a href="">Giới thiệu</a>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- News Start -->
+    <div class="container-fluid service position-relative px-5 mt-5" style="margin-bottom: 135px;">
+        <div class="container">
+            <div class="row g-5">
+
+                {% for entry in entries %}
+
+                    <div class="col-lg-4">
+                        <div class="bg-primary border-inner text-center text-white p-5">
+                            <h4 class="text-uppercase mb-3">{{ entry.titel }}</h4>
+                            <p>
+                                {{ entry.summary|remove_html_tags }}
+                            </p>
+                            <a class="text-uppercase text-dark" href="{{entry.link}}" target="_blank"> 
+                                Xem Thêm <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}    
+            </div>
+        </div>
+    </div>
+    <!-- New end -->
+    
+{% endblock %}
